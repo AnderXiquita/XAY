@@ -7,7 +7,7 @@ import Image, { type ImageProps } from 'next/image'
    El skeleton va DETRÁS de la imagen (sin z-index).
    Mientras la imagen no carga, es transparente y se ve el shimmer.
    Cuando carga, la imagen cubre el shimmer naturalmente. */
-export default function ImageWithSkeleton(props: ImageProps) {
+export default function ImageWithSkeleton({ alt, onLoad, ...props }: ImageProps) {
   const [loaded, setLoaded] = useState(false)
 
   return (
@@ -24,11 +24,10 @@ export default function ImageWithSkeleton(props: ImageProps) {
       />
       <Image
         {...props}
+        alt={alt}
         onLoad={(e) => {
           setLoaded(true)
-          if (typeof props.onLoad === 'function') {
-            (props.onLoad as (e: React.SyntheticEvent<HTMLImageElement>) => void)(e)
-          }
+          onLoad?.(e)
         }}
       />
     </>

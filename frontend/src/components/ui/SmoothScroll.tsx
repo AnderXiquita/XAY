@@ -3,6 +3,8 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 
+type LenisWindow = Window & { __lenis?: Lenis }
+
 /* Inicializa Lenis para smooth scroll global.
    Se monta una vez en el layout y aplica a toda la app.
    lerp controla la suavidad: más bajo = más suave.
@@ -15,7 +17,7 @@ export default function SmoothScroll() {
       smoothWheel: true,
     })
 
-    ;(window as any).__lenis = lenis
+    ;(window as LenisWindow).__lenis = lenis
 
     function raf(time: number) {
       lenis.raf(time)
@@ -24,7 +26,7 @@ export default function SmoothScroll() {
     requestAnimationFrame(raf)
 
     return () => {
-      delete (window as any).__lenis
+      delete (window as LenisWindow).__lenis
       lenis.destroy()
     }
   }, [])

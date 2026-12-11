@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import Link from 'next/link'
 import ProductCard from '@/components/store/ProductCard'
 import { getProducts, getCategories, getDepartments, getMunicipalitiesByDepartment } from '@/lib/api'
 import type { Product, Category, Department, Municipality, ProductFilters } from '@/lib/api'
@@ -465,7 +466,7 @@ export default function TiendaPage() {
       >
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 mb-3">
-          <a
+          <Link
             href="/"
             className="text-xs transition-colors duration-150"
             style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)' }}
@@ -473,7 +474,7 @@ export default function TiendaPage() {
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
           >
             Inicio
-          </a>
+          </Link>
           <span style={{ color: 'var(--color-border)', fontSize: '0.75rem' }}>›</span>
           <span className="text-xs" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}>
             Tienda

@@ -4,6 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useRef, useCallback } from 'react'
 
+type LenisWindow = Window & { __lenis?: { stop(): void; start(): void } }
+
 /* ============================================
    TIPOS — Estructura de un artículo cultural.
    Cada categoría tiene UN artículo principal
@@ -309,7 +311,7 @@ export default function CulturaPage() {
       // El contenido ya es invisible (opacity: 0). Scroll instantáneo antes de cambiar el contenido.
       // Pausamos Lenis primero para que no sobreescriba el scrollTo en su loop de rAF,
       // luego lo reactivamos en el siguiente frame una vez el browser ya aplicó la nueva posición.
-      const lenis = (window as any).__lenis
+      const lenis = (window as LenisWindow).__lenis
       lenis?.stop()
 
       if (categoryId === 'all') {

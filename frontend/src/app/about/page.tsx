@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Sobre Nosotros | XAY',
+  title: 'Sobre Nosotros',
   description: 'Conoce la historia detrás de XAY — la primera tienda en línea de ropa típica guatemalteca presentada con el estándar que merece.',
 }
 

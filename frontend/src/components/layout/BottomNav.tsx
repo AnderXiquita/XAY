@@ -99,6 +99,7 @@ function NavItem({
   return (
     <Link
       href={href}
+      aria-current={isActive ? 'page' : undefined}
       className="relative flex items-center justify-center"
       style={{ minWidth: '64px', minHeight: '48px' }}
     >
